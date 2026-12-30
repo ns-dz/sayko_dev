@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAYKO DEV | حلول ذكاء اصطناعي لنمو الأعمال</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="_Black and White Simple Monochrome Real Estate Logo (1).png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #0a0a0a;
+            --surface: #111111;
+            --border: #1f1f1f;
+            --border-strong: #2a2a2a;
+            --text: #ffffff;
+            --text-muted: #9a9a9a;
+            --accent: #3b82f6;
+            --accent-dark: #2563eb;
+            --accent-soft: rgba(59, 130, 246, 0.1);
+            --spacing: 1.5rem;
+            --spacing-lg: 3.5rem;
+            --radius: 14px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            font-weight: 400;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp 0.7s ease forwards;
+        }
+
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .delay-1 { animation-delay: 0.08s; }
+        .delay-2 { animation-delay: 0.16s; }
+        .delay-3 { animation-delay: 0.24s; }
+
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 var(--spacing);
+        }
+
+        /* ===== 页头 ===== */
+        .header {
+            padding: 1.1rem 0;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            background: rgba(10, 10, 10, 0.94);
+            backdrop-filter: blur(12px);
+            z-index: 100;
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+            text-decoration: none;
+        }
+
+        .logo-image {
+            width: 50px;
+            height: 50px;
+            border-radius: 8px;
+            object-fit: cover;
+            display: block;
+        }
+
+
+        /* ===== 英雄区 ===== */
+        .hero {
+            padding: var(--spacing-lg) 0;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: var(--spacing-lg);
+            align-items: center;
+        }
+
+        .hero-tagline {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--accent);
+            background: var(--accent-soft);
+            padding: 0.35rem 1rem;
+            border-radius: 100px;
+            margin-bottom: 1.25rem;
+            border: 1px solid rgba(59, 130, 246, 0.25);
+        }
+
+        .hero h1 {
+            font-size: clamp(1.9rem, 4.5vw, 2.9rem);
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            font-weight: 300;
+            margin-bottom: 2rem;
+            max-width: 520px;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--accent);
+            color: #fff;
+            text-decoration: none;
+            padding: 0.85rem 1.9rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: background 0.2s ease;
+        }
+
+        .hero-cta:hover { background: var(--accent-dark); }
+
+        .hero-visual {
+            position: relative;
+        }
+
+        .hero-image {
+            width: 100%;
+            object-fit: cover;
+            aspect-ratio: 4 / 3;
+            display: block;
+        }
+
+        /* ===== 通用区块头 ===== */
+        .section {
+            padding: var(--spacing-lg) 0;
+        }
+
+        .section-header {
+            margin-bottom: var(--spacing-lg);
+            text-align: center;
+        }
+
+        .section-header h2 {
+            font-size: clamp(1.5rem, 3.2vw, 2.1rem);
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            max-width: 560px;
+            margin: 0 auto;
+            font-weight: 300;
+            font-size: 0.95rem;
+        }
+
+        /* ===== 服务卡片 ===== */
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing);
+        }
+
+        .service-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: border-color 0.25s ease;
+        }
+
+        .service-card:hover {
+            border-color: var(--border-strong);
+        }
+
+        .service-card.active {
+            border-color: var(--accent);
+        }
+
+        .service-thumb {
+            position: relative;
+            overflow: hidden;
+            height: 190px;
+            background: #151515;
+        }
+
+        .service-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .service-thumb::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(10,10,10,0.85), rgba(10,10,10,0.1));
+        }
+
+        .service-badge {
+            position: absolute;
+            bottom: 0.9rem;
+            right: 0.9rem;
+            z-index: 2;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            background: rgba(10,10,10,0.75);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(59,130,246,0.35);
+            color: #fff;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.35rem 0.8rem;
+            border-radius: 100px;
+        }
+
+        .service-badge svg {
+            width: 14px;
+            height: 14px;
+            color: var(--accent);
+        }
+
+        .service-body {
+            padding: var(--spacing);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service-body h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+        }
+
+        .service-target {
+            font-size: 0.78rem;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .service-desc {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            font-weight: 300;
+            margin-bottom: 1rem;
+            flex: 1;
+        }
+
+        .service-toggle {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            width: 100%;
+            background: transparent;
+            border: 1px solid var(--border-strong);
+            color: var(--text);
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 0.7rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+        }
+
+        .service-toggle:hover {
+            background: var(--accent-soft);
+            border-color: var(--accent);
+            color: #fff;
+        }
+
+        .service-toggle svg {
+            width: 16px;
+            height: 16px;
+            transition: transform 0.25s ease;
+        }
+
+        .service-card.active .service-toggle svg {
+            transform: rotate(180deg);
+        }
+
+        .service-details {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease;
+        }
+
+        .service-card.active .service-details {
+            max-height: 600px;
+        }
+
+        .service-details-inner {
+            border-top: 1px solid var(--border);
+            margin-top: 1rem;
+            padding-top: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .service-features {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+        }
+
+        .service-features li {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            padding-right: 1.1rem;
+            position: relative;
+            font-weight: 300;
+        }
+
+        .service-features li::before {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 0.55em;
+            width: 5px;
+            height: 5px;
+            background: var(--accent);
+            border-radius: 50%;
+        }
+
+        /* ===== لماذا أنا ===== */
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: var(--spacing);
+        }
+
+        .why-item {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: var(--spacing);
+        }
+
+        .why-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: var(--accent-soft);
+            border: 1px solid rgba(59,130,246,0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        .why-icon svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        .why-item h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+        }
+
+        .why-item p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-weight: 300;
+        }
+
+        /* ===== من أنا ===== */
+        .about {
+            border-top: 1px solid var(--border);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-lg);
+            align-items: center;
+        }
+
+        .about-content h2 {
+            font-size: clamp(1.4rem, 2.8vw, 1.9rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .about-content p {
+            color: var(--text-muted);
+            font-weight: 300;
+            margin-bottom: 1rem;
+            font-size: 0.93rem;
+        }
+
+        .about-stats {
+            display: flex;
+            gap: 2rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-item strong {
+            display: block;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .stat-item span {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+
+        .about-image {
+            width: 100%;
+            object-fit: cover;
+            aspect-ratio: 4 / 3;
+            display: block;
+        }
+
+        /* ===== 联系 ===== */
+        .contact {
+            border-top: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .contact h2 {
+            font-size: clamp(1.4rem, 2.8vw, 1.9rem);
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .contact p {
+            color: var(--text-muted);
+            font-weight: 300;
+            max-width: 520px;
+            margin: 0 auto 2rem;
+            font-size: 0.93rem;
+        }
+
+        .social-row {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .social-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text);
+            text-decoration: none;
+            padding: 0.8rem 1.4rem;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            transition: border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .social-btn:hover {
+            border-color: var(--accent);
+            background: var(--accent-soft);
+        }
+
+        .social-btn svg {
+            width: 20px;
+            height: 20px;
+            color: var(--accent);
+        }
+
+        /* ===== 页脚 ===== */
+        .footer {
+            border-top: 1px solid var(--border);
+            padding: var(--spacing) 0;
+            text-align: center;
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .footer-logo {
+            width: 50px;
+            height: 50px;
+            border-radius: 7px;
+            object-fit: cover;
+           
+        }
+
+        .footer p {
+            color: var(--text-muted);
+            font-size: 0.82rem;
+            font-weight: 300;
+        }
+
+        .footer .brand {
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        /* ===== 响应式 ===== */
+        @media (max-width: 860px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-visual {
+                order: -1;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image {
+                order: -1;
+            }
+        }
+
+        @media (max-width: 520px) {
+            :root {
+                --spacing: 1.2rem;
+                --spacing-lg: 2.6rem;
+            }
+
+            .service-grid,
+            .why-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .social-row {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .social-btn {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="container header-inner">
+            <a href="#" class="logo">
+                <img 
+                    src="_Black and White Simple Monochrome Real Estate Logo (1).png" 
+                    alt="شعار حرف S"
+                    class="logo-image"
+                >
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <!-- ===== 英雄区 ===== -->
+        <section class="hero">
+            <div class="container hero-grid">
+                <div class="hero-copy">
+                    <h1 class="reveal delay-1">وكلاء ذكاء اصطناعي يردّون، يديرون الطلبات، ويحسّنون إعلاناتك</h1>
+                    <p class="reveal delay-2">أساعد أصحاب المتاجر الإلكترونية والعلامات الصغيرة على توفير وقتهم عبر أدوات ذكاء اصطناعي عملية، بالعربية والفرنسية، تعمل على مدار الساعة.</p>
+                    <a href="#services" class="hero-cta reveal delay-3">
+                        اكتشف الخدمات
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    </a>
+                </div>
+                <div class="hero-visual reveal delay-2">
+                    <img 
+                        src="_Black and White Simple Monochrome Real Estate Logo (1).png" 
+                        alt="روبوت محادثة ذكاء اصطناعي يمثل خدمة العملاء الآلية"
+                        class="hero-image"
+                        loading="eager"
+                    >
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 服务 ===== -->
+        <section id="services" class="section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <h2>ثلاث خدمات، هدف واحد: وقتك</h2>
+                    <p>اضغط على أي خدمة لتعرف تفاصيلها الكاملة، ولمن هي مناسبة بالضبط.</p>
+                </div>
+
+                <div class="service-grid">
+                    <!-- 服务 1 -->
+                    <article class="service-card reveal delay-1" data-service="1">
+                        <div class="service-thumb">
+                            <img 
+                                src="Screenshot 2026-12-30 23.27.45.png" 
+                                alt="بوت دردشة ذكاء اصطناعي يرد على رسائل العملاء"
+                                loading="lazy"
+                            >
+                            <span class="service-badge">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                                بوت محادثة
+                            </span>
+                        </div>
+                        <div class="service-body">
+                            <h3>خدمة العملاء الذكية</h3>
+                            <div class="service-target">لمن: أصحاب المتاجر التي تغرقها الرسائل</div>
+                            <p class="service-desc">وكيل ذكي يرد على عملائك نيابة عنك، يفهم الأسئلة بالعربية والفرنسية، ويحوّل المحادثة إليك فقط عند الحاجة.</p>
+                            <button class="service-toggle" type="button" aria-expanded="false">
+                                <span>تعرّف على الخدمة</span>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                            </button>
+                            <div class="service-details">
+                                <div class="service-details-inner">
+                                    <ul class="service-features">
+                                        <li>الرد على رسائل Facebook وInstagram وWhatsApp</li>
+                                        <li>الإجابة عن الأسعار والمنتجات من قاعدة بيانات متجرك</li>
+                                        <li>تحويل المحادثة إلى موظف عند الحاجة</li>
+                                        <li>عمل مستمر على مدار الساعة</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 服务 2 -->
+                    <article class="service-card reveal delay-2" data-service="2">
+                        <div class="service-thumb">
+                            <img 
+                                src="Screenshot 2026-12-30 23.26.42.png" 
+                                alt="بوت إدارة الطلبات وتغليف الشحنات"
+                                loading="lazy"
+                            >
+                            <span class="service-badge">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M9 14h6"/><path d="M9 18h6"/></svg>
+                                بوت طلبات
+                            </span>
+                        </div>
+                        <div class="service-body">
+                            <h3>إدارة الطلبات الذكية</h3>
+                            <div class="service-target">لمن: التجار الذين ينسخون بيانات الطلبات يدوياً</div>
+                            <p class="service-desc">نظام يستخرج بيانات الطلب من المحادثة مباشرة، يسجلها، يتحقق من اكتمالها، ويخزّنها في قاعدة بياناتك.</p>
+                            <button class="service-toggle" type="button" aria-expanded="false">
+                                <span>تعرّف على الخدمة</span>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                            </button>
+                            <div class="service-details">
+                                <div class="service-details-inner">
+                                    <ul class="service-features">
+                                        <li>استخراج الاسم، الهاتف، العنوان، المنتج، الكمية، اللون</li>
+                                        <li>التحقق من المعلومات الناقصة قبل التأكيد</li>
+                                        <li>إرسال تأكيد الطلب للعميل تلقائياً</li>
+                                        <li>تقارير يومية ومتابعة حسب حالة الطلب</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 服务 3 -->
+                    <article class="service-card reveal delay-3" data-service="3">
+                        <div class="service-thumb">
+                            <img 
+                                src="Screenshot 2026-12-30 23.28.02.png" 
+                                alt="بوت تحليل الإعلانات ونتائج الحملات"
+                                loading="lazy"
+                            >
+                            <span class="service-badge">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+                                بوت إعلانات
+                            </span>
+                        </div>
+                        <div class="service-body">
+                            <h3>مساعد الإعلانات الذكي</h3>
+                            <div class="service-target">لمن: من يريد إعلانات أفضل دون وكالة</div>
+                            <p class="service-desc">مساعد يكتب لك نصوصاً إعلانية، يقترح جمهوراً مستهدفاً، ويحلل نتائج حملاتك ليخبرك بما يجب تحسينه.</p>
+                            <button class="service-toggle" type="button" aria-expanded="false">
+                                <span>تعرّف على الخدمة</span>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                            </button>
+                            <div class="service-details">
+                                <div class="service-details-inner">
+                                    <ul class="service-features">
+                                        <li>إنشاء نصوص وعناوين ووصف إعلاني جذاب</li>
+                                        <li>توليد أفكار حملات واقتراح الجمهور المستهدف</li>
+                                        <li>اقتراح تصاميم إعلانية مناسبة</li>
+                                        <li>تحليل النتائج واقتراح تحسينات عملية</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== لماذا أنا ===== -->
+        <section id="why" class="section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <h2>لماذا أنا؟</h2>
+                    <p>لأنني لا أبيعك أدوات معقدة، بل أحل مشكلة محددة تعرفها جيداً.</p>
+                </div>
+                <div class="why-grid">
+                    <div class="why-item reveal delay-1">
+                        <div class="why-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        </div>
+                        <h3>توفير الوقت</h3>
+                        <p>الوكيل يعمل بدلاً منك في الرد على الأسئلة المتكررة ونسخ بيانات الطلبات، لتتفرغ أنت للنمو.</p>
+                    </div>
+                    <div class="why-item reveal delay-2">
+                        <div class="why-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 6v6l4 2"/></svg>
+                        </div>
+                        <h3>دعم اللغتين</h3>
+                        <p>الوكيل يفهم العربية والإنجليزية ، لأن عملاءك يتحدثون اللغتين في نفس المحادثة أحياناً.</p>
+                    </div>
+                    <div class="why-item reveal delay-1">
+                        <div class="why-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        </div>
+                        <h3>بياناتك عندك</h3>
+                        <p>الطلبات والمحادثات تُخزّن في قاعدة بياناتك، وليس في منصة خارجية لا تتحكم بها.</p>
+                    </div>
+                    <div class="why-item reveal delay-2">
+                        <div class="why-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                        </div>
+                        <h3>تنفيذ عملي</h3>
+                        <p>لا عروض تقديمية طويلة. نحدد المشكلة، أبني الحل، ونقيس النتيجة.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== من أنا ===== -->
+        <section id="about" class="section about">
+            <div class="container about-grid">
+                <div class="about-content reveal">
+                    <h2>من أنا</h2>
+                    <p>أنا مطوّر وكلاء ذكاء اصطناعي. أبني أدوات عملية لأصحاب المتاجر الإلكترونية والعلامات الصغيرة التي تبيع عبر واتساب وإنستغرام وفيسبوك.</p>
+                    <p>أعمل مع من يقضون ساعات يومياً في الرد على نفس الأسئلة، ونسخ بيانات الطلبات، وتخمين ما ينجح في الإعلانات. هدفي أن يعمل الذكاء الاصطناعي بدلاً منهم في هذه المهام المتكررة.</p>
+                    <div class="about-stats">
+                        <div class="stat-item">
+                            <strong>3</strong>
+                            <span>خدمات متكاملة</span>
+                        </div>
+                        <div class="stat-item">
+                            <strong>2</strong>
+                            <span>لغتان: عربية و الإنجليزية</span>
+                        </div>
+                        <div class="stat-item">
+                            <strong>24/7</strong>
+                            <span>عمل مستمر دون توقف</span>
+                        </div>
+                    </div>
+                </div>
+                <img 
+                    src="_Black and White Simple Monochrome Real Estate Logo (1).png" 
+                    alt="مطور يعمل على بناء وكيل ذكاء اصطناعي"
+                    class="about-image reveal delay-1"
+                    loading="lazy"
+                >
+            </div>
+        </section>
+
+        <!-- ===== تواصل ===== -->
+        <section id="contact" class="section contact">
+            <div class="container">
+                <h2 class="reveal">تواصل معي</h2>
+                <p class="reveal delay-1">عندك متجر وتريد أن يرد الوكيل الذكي على عملائك؟ راسلني على أي منصة، وسأعود إليك خلال يوم عمل.</p>
+                <div class="social-row reveal delay-2">
+                    <a href="https://www.facebook.com/sayko.dev" target="_blank" rel="noopener" class="social-btn">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.23.2 2.23.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg>
+                        فيسبوك
+                    </a>
+                    <a href="https://www.instagram.com/sayko_dev/?utm_source=ig_web_button_share_sheet" target="_blank" rel="noopener" class="social-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                        إنستغرام
+                    </a>
+                    <a href="https://linkedin.com" target="_blank" rel="noopener" class="social-btn">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+                        لينكد إن
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <img 
+                src="_Black and White Simple Monochrome Real Estate Logo (1).png" 
+                alt="شعار حرف S"
+                class="footer-logo"
+            >
+            <p><span class="brand">SAYKO DEV</span> — حلول ذكاء اصطناعي لنمو الأعمال</p>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            var cards = document.querySelectorAll('.service-card');
+
+            cards.forEach(function (card) {
+                var btn = card.querySelector('.service-toggle');
+                if (!btn) return;
+
+                btn.addEventListener('click', function () {
+                    var isActive = card.classList.contains('active');
+
+                    cards.forEach(function (other) {
+                        other.classList.remove('active');
+                        var otherBtn = other.querySelector('.service-toggle');
+                        if (otherBtn) {
+                            otherBtn.setAttribute('aria-expanded', 'false');
+                            var label = otherBtn.querySelector('span');
+                            if (label) label.textContent = 'تعرّف على الخدمة';
+                        }
+                    });
+
+                    if (!isActive) {
+                        card.classList.add('active');
+                        btn.setAttribute('aria-expanded', 'true');
+                        var label = btn.querySelector('span');
+                        if (label) label.textContent = 'إخفاء التفاصيل';
+                    }
+                });
+            });
+        })();
+    </script>
+
+</body>
+</html>
